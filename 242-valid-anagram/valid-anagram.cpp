@@ -6,12 +6,13 @@ public:
         }
 
         vector<int> freq(26, 0);
-        for (int i = 0; i < s.length(); i++) {
-            freq[s[i] - 'a']++;
+        for (char ch : s) {
+            freq[ch - 'a']++;
         }
 
-        for (int i = 0; i < t.length(); i++) {
-            int x = --freq[t[i] - 'a'];
+        for (char ch : t) {
+            int x = --freq[ch - 'a'];
+
             if (x < 0) {
                 return false;
             }
