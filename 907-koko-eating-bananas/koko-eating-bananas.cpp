@@ -1,34 +1,37 @@
 class Solution {
 public:
-    int calcMax(vector<int>& piles) {
-        int maxi = piles[0];
+    int maxSpeed(vector<int>& piles) {
+        int high = piles[0];
         for (int i = 1; i < piles.size(); i++) {
-            maxi = max(maxi, piles[i]);
+            high = max(high, piles[i]);
         }
-        return maxi;
+        return high;
     }
 
-    long long calcSpeed(vector<int>& piles, int mid) {
-        long long totalSpeed = 0;
+    long long findHourly(vector<int>& piles, int hourly) {
+        long long totalHours = 0;
+
         for (int i = 0; i < piles.size(); i++) {
-            totalSpeed += (piles[i] + mid - 1) / mid;
+            totalHours += (piles[i] + hourly - 1) / hourly;
         }
-        return totalSpeed;
+        return totalHours;
     }
-    
+
     int minEatingSpeed(vector<int>& piles, int h) {
         int ans;
         int low = 1;
-        int high = calcMax(piles);
+        int high = maxSpeed(piles);
 
         while (low <= high) {
             int mid = low + (high - low) / 2;
-            long long totalSpeed = calcSpeed(piles, mid);
 
-            if (totalSpeed <= h) {
+            long long totalHours = findHourly(piles, mid);
+
+            if (totalHours <= h) {
                 ans = mid;
                 high = mid - 1;
             }
+
             else {
                 low = mid + 1;
             }
