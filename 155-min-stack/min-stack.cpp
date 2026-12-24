@@ -9,6 +9,7 @@ public:
     
     void push(int value) {
         myStack.push(value);
+
         if (minStack.empty()) {
             minStack.push(value);
         }
@@ -25,7 +26,6 @@ public:
     
     int top() {
         return myStack.top();
-        // return minStack.top();
     }
     
     int getMin() {
