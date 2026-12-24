@@ -9,6 +9,7 @@ public:
                 st.pop();
                 int a = st.top();
                 st.pop();
+
                 if (token == "+") {
                     st.push(a + b);
                 }
