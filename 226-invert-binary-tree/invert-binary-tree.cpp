@@ -13,14 +13,14 @@ class Solution {
 public:
     TreeNode* invertTree(TreeNode* root) {
         if (root == nullptr) {
-            return 0;
+            return root;
         }
 
-        TreeNode* left = invertTree(root->left);
-        TreeNode* right = invertTree(root->right);
+        TreeNode* leftSide = invertTree(root->left);
+        TreeNode* rightSide = invertTree(root->right);
 
-        root->left = right;
-        root->right = left;
+        root->left = rightSide;
+        root->right = leftSide;
 
         return root;
     }
