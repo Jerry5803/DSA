@@ -11,23 +11,26 @@
  */
 class Solution {
 public:
-    bool helper(TreeNode* root, TreeNode* min, TreeNode* max) {
+    void inOrder(TreeNode* root, vector<int>& list) {
         if (root == nullptr) {
-            return true;
+            return;
         }
 
-        if (min != nullptr && root->val <= min->val) {
-            return false;
-        }
-
-        if (max != nullptr && root->val >= max->val) {
-            return false;
-        }
-
-        return (helper(root->left, min, root) & helper(root->right, root, max));
+        inOrder(root->left, list);
+        list.push_back(root->val);
+        inOrder(root->right, list);
     }
 
     bool isValidBST(TreeNode* root) {
-        return helper(root, nullptr, nullptr);
+        vector<int> list;
+
+        inOrder(root, list);
+
+        for (int i = 1; i < list.size(); i++) {
+            if (list[i - 1] >= list[i]) {
+                return false;
+            }
+        }
+        return true;
     }
 };
