@@ -16,10 +16,11 @@ public:
             return true;
         }
 
-        if(min != nullptr && root->val <= min->val) {
+        if (min != nullptr && root->val <= min->val) {
             return false;
         }
-        if(max != nullptr && root->val >= max->val) {
+
+        if (max != nullptr && root->val >= max->val) {
             return false;
         }
 
