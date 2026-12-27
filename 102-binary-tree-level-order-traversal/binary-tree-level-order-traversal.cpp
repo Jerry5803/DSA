@@ -21,7 +21,7 @@ public:
         queue<TreeNode*> q;
         q.push(root);
 
-        while (!q.empty()) {
+        while(!q.empty()) {
             int size = q.size();
             vector<int> level;
 
@@ -30,7 +30,7 @@ public:
                 q.pop();
 
                 level.push_back(node->val);
-                
+
                 if (node->left != nullptr) {
                     q.push(node->left);
                 }
@@ -40,7 +40,6 @@ public:
             }
             ans.push_back(level);
         }
-
         return ans;
     }
 };
